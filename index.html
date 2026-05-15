@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Sufyan Latif • Digital Marketer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0d0d0d;
+      font-family: 'Inter', sans-serif;
+      color: #ffffff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* color palette */
+    :root {
+      --bg: #0d0d0d;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --gold: #f5a623;
+      --green: #4ade80;
+      --green-bg: #0a2a1a;
+      --green-border: #166534;
+      --text-light: #a1a1aa;
+      --footer-bg: #0a0a0a;
+      --whatsapp: #25d366;
+    }
+
+    /* navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(13, 13, 13, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1a1a1a;
+      z-index: 999;
+      transition: background 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.6rem;
+      color: #f5a623;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a.active {
+      color: #f5a623;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #f5a623;
+    }
+
+    .whatsapp-btn {
+      background: #25d366;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      color: #f5a623;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0d0d0d;
+        padding: 24px;
+        border-bottom: 1px solid #1a1a1a;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+      .whatsapp-btn.desktop {
+        display: none;
+      }
+    }
+
+    .whatsapp-btn.mobile-wa {
+      display: none;
+    }
+
+    section {
+      padding: 80px 0;
+      scroll-margin-top: 80px;
+    }
+
+    /* hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .badge {
+      background: #0a2a1a;
+      color: #4ade80;
+      border: 1px solid #166534;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      color: #f5a623;
+      line-height: 1.1;
+    }
+
+    .typewriter {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 12px 0;
+      color: #ffffff;
+    }
+
+    .cursor {
+      animation: blink 1s infinite;
+      color: #f5a623;
+    }
+
+    @keyframes blink {
+      0%,100%{opacity:1}
+      50%{opacity:0}
+    }
+
+    .tagline {
+      color: #a1a1aa;
+      margin: 16px 0 28px;
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #f5a623;
+      color: #000;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-outline {
+      border: 2px solid #f5a623;
+      color: #f5a623;
+      background: transparent;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+    }
+
+    .profile-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-ring {
+      background: conic-gradient(#f5a623 0deg 180deg, #4ade80 180deg 360deg);
+      border-radius: 50%;
+      padding: 5px;
+      animation: spin 4s linear infinite;
+      width: 260px;
+      height: 260px;
+    }
+
+    .profile-ring img {
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float {
+      0% { transform: translateY(-10px); }
+      50% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+
+    /* cards */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      color: #a1a1aa;
+      margin-bottom: 40px;
+    }
+
+    .grid-3, .grid-5, .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: #f5a623;
+      box-shadow: 0 0 15px rgba(245,166,35,0.3);
+      transform: translateY(-5px);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #f5a623;
+    }
+
+    .about-img {
+      width: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 0 20px rgba(245,166,35,0.4);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 8px 24px;
+      border-radius: 30px;
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: #f5a623;
+      color: black;
+      border-color: #f5a623;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      color: white;
+      margin-bottom: 16px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #f5a623;
+      outline: none;
+    }
+
+    .send-btn {
+      background: #f5a623;
+      color: #000;
+      font-weight: bold;
+      padding: 14px;
+      border: none;
+      border-radius: 50px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1a1a1a;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .hidden {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">Sufyan Latif</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#tools">Tools</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="https://wa.me/923193006451" class="whatsapp-btn desktop">💬 WhatsApp</a>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" style="padding-top:120px;">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="pulse-dot"></span> Available For Projects</div>
+          <h1 class="hero-name">Sufyan Latif</h1>
+          <div class="typewriter"><span id="typewriter-text"></span><span class="cursor">|</span></div>
+          <p class="tagline">Helping businesses grow online through SEO, Ads & Web Development.</p>
+          <div class="btn-group">
+            <a href="#portfolio" class="btn-primary">View My Work →</a>
+            <a href="cv.pdf" download="CV_Sufyan_Latif" class="btn-outline">Download CV ↓</a>
+          </div>
+        </div>
+        <div class="profile-wrapper">
+          <div class="profile-ring">
+            <img src="profile.jpg" alt="Sufyan Latif">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;" class="about-grid">
+          <img src="about.jpg" alt="Sufyan" class="about-img">
+          <div>
+            <p style="color:#a1a1aa; margin-bottom:24px;">I am a passionate Digital Marketer and Web Developer with strong expertise in SEO, Social Media Marketing, Google Ads, and AdSense approval. I help businesses and website owners grow their online presence by improving search rankings, running effective ad campaigns, and building high-quality websites. My goal is to create strategies that drive real traffic, increase brand visibility, and generate results.</p>
+            <div class="stats-grid">
+              <div><span class="stat-number" data-target="2">0</span>+<br>Years Experience</div>
+              <div><span class="stat-number" data-target="50">0</span>+<br>Projects Done</div>
+              <div><span class="stat-number" data-target="30">0</span>+<br>Happy Clients</div>
+              <div><span class="stat-number" data-target="5">0</span><br>Core Services</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="subtitle">Premium services to scale your digital growth</p>
+        <div class="grid-5">
+          <div class="card"><h3>🔍 SEO Services</h3><p>On-page, Off-page, Technical SEO to rank your business on top.</p></div>
+          <div class="card"><h3>📘 Facebook & Meta Ads</h3><p>Campaign setup, targeting, retargeting that converts.</p></div>
+          <div class="card"><h3>📢 Google Ads</h3><p>Search, Display, Shopping campaigns for ROI.</p></div>
+          <div class="card"><h3>💰 AdSense Approval</h3><p>Website monetization setup and approval guarantee.</p></div>
+          <div class="card"><h3>🛒 Shopify Developer</h3><p>Store setup, custom theme, app integrations.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="tools">
+      <div class="container">
+        <h2 class="section-title">Tools & Platforms</h2>
+        <p class="subtitle">Industry-leading tools I use daily</p>
+        <div class="tools-grid" id="toolsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio">
+      <div class="container">
+        <h2 class="section-title">My Portfolio</h2>
+        <p class="subtitle">A selection of projects that delivered real growth</p>
+        <div class="filter-tabs">
+          <button class="filter-btn active" id="filterMarketing">Marketing Projects</button>
+          <button class="filter-btn" id="filterShopify">Shopify Stores</button>
+        </div>
+        <div class="grid-3" id="portfolioCards">
+          <div class="card"><span style="color:#f5a623; font-size:2rem;">S</span><h4>SEO Campaign E-commerce</h4><p>Ranked 20+ keywords page 1, +150% traffic.</p><small>SEO, Google, 3 Months</small></div>
+          <div class="card"><span style="color:#f5a623;">M</span><h4>Meta Ads Lead Gen</h4><p>500+ leads in 30 days, 3x ROAS.</p><small>Meta Ads, Facebook</small></div>
+          <div class="card"><span style="color:#f5a623;">G</span><h4>Google Ads Local</h4><p>CPC reduced 40%, doubled conversions.</p><small>Google Ads, PPC</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p class="subtitle">Fill the form — I'll reply within 24 hours</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;" class="about-grid">
+          <form id="contactForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <select required>
+              <option>SEO Services</option><option>Google Ads</option><option>Meta & Facebook Ads</option><option>AdSense Approval</option><option>Shopify Development</option>
+            </select>
+            <select required>
+              <option>Under $100</option><option>$100–$300</option><option>$300–$500</option><option>$500–$1000</option><option>Custom Budget</option>
+            </select>
+            <textarea rows="4" placeholder="Message"></textarea>
+            <button type="submit" class="send-btn">Send Message</button>
+          </form>
+          <div style="color:#a1a1aa;">
+            <p>📧 sufyanyt2812@gmail.com</p>
+            <p>💬 WhatsApp: 03193006451</p>
+            <p>📍 Pakistan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <h3 style="color:#f5a623; font-weight:bold;">Sufyan Latif</h3>
+      <p style="color:#a1a1aa;">Helping businesses grow online</p>
+      <div style="margin:16px 0;">
+        <a href="https://www.linkedin.com/in/sh-sufyan-960834380/" style="color:white; margin:0 10px;">LinkedIn</a>
+        <a href="https://wa.me/923193006451" style="color:white;">WhatsApp</a>
+      </div>
+      <p style="color:#71717a;">© 2025 Sufyan Latif | All Rights Reserved</p>
+      <p style="color:#a1a1aa;">Designed for Digital Growth 🚀</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Typewriter
+      const words = ["AdSense Specialist", "SEO Expert", "Digital Marketer", "Shopify Developer"];
+      let i = 0, j = 0, currentWord = words[0], isDeleting = false;
+      const el = document.getElementById('typewriter-text');
+      function type() {
+        if (!isDeleting && j <= currentWord.length) {
+          el.textContent = currentWord.substring(0, j++);
+        } else if (isDeleting && j >= 0) {
+          el.textContent = currentWord.substring(0, j--);
+        }
+        if (!isDeleting && j === currentWord.length+1) {
+          setTimeout(() => isDeleting = true, 1000);
+        } else if (isDeleting && j === 0) {
+          isDeleting = false;
+          i = (i+1) % words.length;
+          currentWord = words[i];
+        }
+        setTimeout(type, isDeleting ? 80 : 120);
+      }
+      type();
+
+      // Mobile menu
+      document.getElementById('hamburger').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('show');
+      });
+
+      // Scroll fade-in
+      const hiddenElements = document.querySelectorAll('section, .card, .about-img');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.2 });
+      hiddenElements.forEach(el => { el.classList.add('hidden'); observer.observe(el); });
+
+      // Count-up stats
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = +el.getAttribute('data-target');
+            let count = 0;
+            const increment = target / 30;
+            const timer = setInterval(() => {
+              count += increment;
+              if (count >= target) { el.textContent = target; clearInterval(timer); }
+              else el.textContent = Math.floor(count);
+            }, 30);
+            statsObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      statNumbers.forEach(n => statsObserver.observe(n));
+
+      // Active nav highlight
+      window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        let current = '';
+        sections.forEach(s => {
+          if (window.scrollY >= s.offsetTop - 150) current = s.getAttribute('id');
+        });
+        navLinks.forEach(a => {
+          a.classList.remove('active');
+          if (a.getAttribute('href') === `#${current}`) a.classList.add('active');
+        });
+      });
+
+      // Tools fetch favicons
+      const toolsData = {
+        "SEO Tools": ["Google Search Console|search.google.com","SEMrush|semrush.com","Ahrefs|ahrefs.com","Moz|moz.com","Yoast SEO|yoast.com","Rank Math|rankmath.com","Google Keyword Planner|ads.google.com"],
+        "Analytics": ["Google Analytics|analytics.google.com","Google Trends|trends.google.com"],
+        "Social & Ads": ["Meta Business Suite|business.facebook.com","Meta Ads Manager|facebook.com","Google Ads|ads.google.com","TikTok Ads Manager|ads.tiktok.com","TikTok Creative Center|ads.tiktok.com"],
+        "Research": ["BuzzSumo|buzzsumo.com","SparkToro|sparktoro.com","Brandwatch|brandwatch.com"],
+        "AI & Content": ["Jasper AI|jasper.ai","AdCreative.ai|adcreative.ai","Flick.ai|flick.tech","Lumen5|lumen5.com","Synthesia|synthesia.io","Persado|persado.com"],
+        "Automation & CRM": ["HubSpot AI|hubspot.com","MobileMonkey|mobilemonkey.com","ManyChat|manychat.com","Revealbot|revealbot.com","Metricool|metricool.com","Buffer|buffer.com","Zoho Desk|zoho.com","Planable|planable.io","ContentStudio|contentstudio.io"],
+        "E-commerce & PM": ["Shopify|shopify.com","Trello|trello.com"]
+      };
+      const container = document.getElementById('toolsContainer');
+      for (let [category, items] of Object.entries(toolsData)) {
+        const catDiv = document.createElement('div');
+        catDiv.innerHTML = `<h4 style="color:#f5a623; margin-bottom:12px;">${category}</h4>`;
+        items.forEach(item => {
+          const [name, domain] = item.split('|');
+          const favicon = `https://www.google.com/s2/favicons?domain=${domain}&sz=32`;
+          catDiv.innerHTML += `<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;"><img src="${favicon}" width="20" alt=""><span>${name}</span></div>`;
+        });
+        container.appendChild(catDiv);
+      }
+
+      // Form validation
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thanks! Message sent (demo).');
+      });
+    })();
+  </script>
+</body>
+</html>
